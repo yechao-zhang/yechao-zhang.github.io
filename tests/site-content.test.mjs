@@ -96,6 +96,12 @@ for (const [month, paper, arxivId, venue] of [
         `News should announce the ${venue} acceptance of ${paper} in ${month}.`
     );
 }
+const memGhostAcceptance = newsItems.find((item) => item.includes('ICLR 2027') && item.includes('MemGhost'));
+assert.equal(
+    memGhostAcceptance.match(/<span class="news-content">([\s\S]*?)<\/span>/)[1],
+    '<a href="https://arxiv.org/abs/2607.05189" target="_blank"><strong>MemGhost</strong></a> was accepted to <strong>ICLR 2027</strong>.',
+    'Keep the MemGhost announcement to one linked sentence.'
+);
 assert.ok(memGhostNews, 'MemGhost paper should be listed in News.');
 assert.ok(memGhostPressNews, 'MemGhost Hacker News coverage should be listed in News.');
 assert.ok(videoSealPublication, 'VideoSEAL should be listed as a selected publication.');
@@ -119,10 +125,25 @@ const publicationsHtml = publicationsSection[0];
 const experienceHtml = experienceSection[0];
 const sidebarHtml = sidebarSection[0];
 
+const note = publicationsHtml.match(/<p class="section-note">([\s\S]*?)<\/p>/)?.[1];
+assert.ok(note?.includes('<sup>*</sup> Equal contribution'), 'Explain the equal-contribution marker.');
+assert.ok(note.includes('<sup>&dagger;</sup> Corresponding author'), 'Explain the corresponding-author marker.');
+const tedPaper = publicationItems.find((item) => item.includes('2312.02673'));
 assert.ok(
-    publicationsHtml.includes('<p class="section-note"><sup>&dagger;</sup> Corresponding author</p>'),
-    'Selected Publications should explain the corresponding-author marker once under the section title.'
+    tedPaper?.includes('Xiaoxing Mo<sup>*</sup>, <strong>Yechao Zhang</strong><sup>*</sup>'),
+    'Both equal contributors to the TED paper should have superscript asterisks.'
 );
+
+for (const item of publicationItems) {
+    const title = item.match(/<h3[^>]*><a[^>]*>([\s\S]+?)<\/a>/)?.[1];
+    const summaries = item.match(/<p>TL;DR: [^<]+<\/p>/g) ?? [];
+    assert.equal(summaries.length, 1, `${title} needs one TL;DR.`);
+    assert.match(
+        item,
+        /class="pub-title".*class="pub-venue".*class="pub-authors".*class="pub-links".*TL;DR:/s,
+        `Show venue, authors, links, then TL;DR for ${title}.`
+    );
+}
 assert.ok(
     !publicationsHtml.includes('<p class="pub-note">'),
     'Publication entries should not repeat the corresponding-author note.'
@@ -246,22 +267,8 @@ assert.ok(
     ),
     'MemGhost should list the seven authors of the accepted ICLR paper in order.'
 );
-assert.ok(
-    memGhostHtml.includes('International Conference on Learning Representations (ICLR 2027)'),
-    'MemGhost publication should show the ICLR 2027 venue.'
-);
-assert.ok(
-    memGhostHtml.includes('<strong>stealth memory injection</strong>'),
-    'MemGhost publication should emphasize stealth memory injection.'
-);
-assert.ok(
-    memGhostHtml.includes('<strong>WhisperBench</strong>'),
-    'MemGhost publication should mention WhisperBench.'
-);
-assert.ok(
-    memGhostHtml.includes('<strong>MemGhost</strong>'),
-    'MemGhost publication should mention MemGhost.'
-);
+assert.ok(memGhostHtml.includes('ICLR 2027'), 'MemGhost should show the ICLR 2027 venue.');
+assert.match(memGhostHtml, /TL;DR: [^<]*single email[^<]*memory/, 'Summarize the single-email memory attack.');
 assert.ok(
     memGhostNews.includes(
         'is now online, studying <strong>stealth memory injection</strong> in persistent personal agents (OpenClaw Hermes).'
@@ -303,47 +310,10 @@ assert.ok(
     videoSealHtml.includes('ICML 2026'),
     'VideoSEAL publication should show the ICML 2026 venue.'
 );
-assert.ok(
-    videoSealHtml.includes('Under outcome-only GRPO'),
-    'VideoSEAL publication should mention the outcome-only GRPO setup.'
-);
-assert.ok(
-    videoSealHtml.includes('training-set accuracy improves'),
-    'VideoSEAL publication should qualify the GRPO accuracy gain as training-set accuracy.'
-);
-assert.ok(
-    videoSealHtml.includes('<strong>reward pressure</strong> during training'),
-    'VideoSEAL publication should frame reward pressure as a training-time issue.'
-);
-assert.ok(
-    videoSealHtml.includes('<strong>prompt pressure</strong> at inference'),
-    'VideoSEAL publication should mention prompt pressure at inference.'
-);
-assert.ok(
-    videoSealHtml.includes(
-        'We trace this to two pressures: (1) <strong>reward pressure</strong> during training, where outcome-only rewards encourage the agent to speculate from insufficient evidence rather than reinforce evidence-seeking actions; and (2) <strong>prompt pressure</strong> at inference, where longer search traces saturate context and push planners toward speculative commitment instead of verification.'
-    ),
-    'VideoSEAL publication should use the polished two-pressure framing.'
-);
-assert.ok(
-    videoSealHtml.includes('frozen inspector with answer authority and abstention'),
-    'VideoSEAL publication should mention the decoupled inspector.'
-);
-assert.ok(
-    videoSealHtml.includes('semantic hallucination from 62.1% to 11.3% on LVBench'),
-    'VideoSEAL publication should qualify the semantic hallucination result.'
-);
-assert.ok(
-    videoSealHtml.includes('<strong>reward-hacking failure</strong>'),
-    'VideoSEAL publication should emphasize reward-hacking failure.'
-);
-assert.ok(
-    videoSealHtml.includes('<strong>reward pressure</strong>'),
-    'VideoSEAL publication should emphasize reward pressure.'
-);
-assert.ok(
-    videoSealHtml.includes('<strong>prompt pressure</strong>'),
-    'VideoSEAL publication should emphasize prompt pressure.'
+assert.match(
+    videoSealHtml,
+    /TL;DR: [^<]*semantic hallucination rate on LVBench from 62\.1% to 11\.3%/,
+    'Keep the metric, benchmark, and reported result together in the VideoSEAL summary.'
 );
 assert.ok(
     videoSealNews.includes(
@@ -352,29 +322,10 @@ assert.ok(
     'VideoSEAL news item should frame evidence misalignment as a reward-hacking failure in agentic RL.'
 );
 
-assert.ok(
-    openClawHtml.includes(
-        'This work shows that persistent personal agents like OpenClaw can suffer <i>unintended memory pollution</i> even without prompt injection: both <i>user-attended foreground tasks</i> and <i>unattended background tasks</i> may absorb ordinary external content into persistent memory.'
-    ),
-    'OpenClaw heartbeat paper should explain that foreground and background tasks can absorb external content.'
-);
-assert.ok(
-    openClawHtml.includes(
-        'Because user-facing conversations and noisy tool-call results share the same session context, such content can lose provenance, be saved into long-term memory <strong><i>even without clear user awareness</i></strong>, and later steer user-facing behavior.'
-    ),
-    'OpenClaw heartbeat paper should explain how shared session context causes provenance loss and later steering.'
-);
-assert.ok(
-    !openClawHtml.includes('<strong>unintended memory pollution</strong>'),
-    'OpenClaw heartbeat paper should not overuse bold on unintended memory pollution.'
-);
-assert.ok(
-    !openClawHtml.includes('<strong>lose provenance</strong>'),
-    'OpenClaw heartbeat paper should not overuse bold on lose provenance.'
-);
-assert.ok(
-    !openClawHtml.includes('<strong>long-term memory</strong>'),
-    'OpenClaw heartbeat paper should not overuse bold on long-term memory.'
+assert.match(
+    openClawHtml,
+    /TL;DR: [^<]*memory[^<]*without prompt injection/,
+    'The OpenClaw summary should distinguish memory pollution without prompt injection.'
 );
 
 assert.ok(
@@ -382,8 +333,8 @@ assert.ok(
     'Dynamic maximin UAP paper should link to the code repository.'
 );
 assert.ok(
-    dynamicMaximinHtml.includes('<i class="fab fa-github"></i> Code'),
-    'Dynamic maximin UAP paper should show a Code button with the GitHub icon.'
+    dynamicMaximinHtml.includes('>Code</a>'),
+    'Dynamic maximin UAP paper should label the code link.'
 );
 
 assert.ok(

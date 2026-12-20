@@ -105,7 +105,7 @@
                     <div class="news-list">
                         <div class="news-item">
                             <span class="news-date">Dec 2026</span>
-                            <span class="news-content"><a href="https://arxiv.org/abs/2607.05189" target="_blank"><strong>MemGhost</strong></a> was accepted to <strong>ICLR 2027</strong>. The paper shows how a single email can silently change what a personal AI agent remembers.</span>
+                            <span class="news-content"><a href="https://arxiv.org/abs/2607.05189" target="_blank"><strong>MemGhost</strong></a> was accepted to <strong>ICLR 2027</strong>.</span>
                         </div>
                         <div class="news-item">
                             <span class="news-date">Sep 2026</span>
@@ -162,20 +162,26 @@
             <section id="publications" class="section">
                 <div class="container">
                     <h2 class="section-title">Selected Publications</h2>
-                    <p class="section-note"><sup>&dagger;</sup> Corresponding author</p>
+                    <p class="section-note">
+                        <span><sup>*</sup> Equal contribution</span>
+                        <span><sup>&dagger;</sup> Corresponding author</span>
+                    </p>
                     <div class="publication-list">
                         <!-- MemGhost -->
                         <div class="publication-item">
                             <div class="pub-content">
                                 <h3 class="pub-title"><a href="https://arxiv.org/abs/2607.05189" target="_blank" title="View the arXiv preprint">MemGhost: Stealthy Memory Injection in Persistent Personal Agents</a></h3>
+                                <p class="pub-venue" title="International Conference on Learning Representations">ICLR 2027</p>
                                 <p class="pub-authors"><strong>Yechao Zhang</strong>, Shiqian Zhao, Jiawen Zhang, Jie Zhang, Gelei Deng, Xiaogeng Liu, Tianwei Zhang</p>
-                                <p class="pub-venue">International Conference on Learning Representations (ICLR 2027)</p>
-                                <div class="pub-desc">
-                                    <p>This paper studies <strong>stealth memory injection</strong>, where a remote black-box adversary can use a single email payload to make persistent personal agents save poisoned memory while keeping the user-facing response quiet. It introduces <strong>WhisperBench</strong>, a 108-case full-cycle benchmark, and <strong>MemGhost</strong>, a one-shot payload generation framework for testing how poisoned memory later steers agent behavior.</p>
-                                </div>
                                 <div class="pub-links">
-                                    <a href="https://arxiv.org/pdf/2607.05189" target="_blank" class="btn-sm"><i class="far fa-file-pdf"></i> Preprint PDF</a>
-                                    <a href="https://thehackernews.com/2026/07/new-memghost-attack-plants-persistent.html" target="_blank" class="btn-sm"><i class="far fa-newspaper"></i> Press (The Hacker News)</a>
+                                    <a href="https://arxiv.org/pdf/2607.05189" target="_blank" class="btn-sm">Preprint PDF</a>
+                                    <span aria-hidden="true">/</span>
+                                    <a href="https://arxiv.org/abs/2607.05189" target="_blank" class="btn-sm">arXiv</a>
+                                    <span aria-hidden="true">/</span>
+                                    <a href="https://thehackernews.com/2026/07/new-memghost-attack-plants-persistent.html" target="_blank" class="btn-sm">Press (The Hacker News)</a>
+                                </div>
+                                <div class="pub-desc">
+                                    <p>TL;DR: A single email can plant a false memory in an AI agent without alerting the user.</p>
                                 </div>
                             </div>
                         </div>
@@ -184,14 +190,17 @@
                         <div class="publication-item">
                             <div class="pub-content">
                                 <h3 class="pub-title"><a href="https://arxiv.org/abs/2605.12571" target="_blank">VideoSEAL: Mitigating Evidence Misalignment in Agentic Long Video Understanding by Decoupling Answer Authority</a></h3>
+                                <p class="pub-venue" title="International Conference on Machine Learning">ICML 2026</p>
                                 <p class="pub-authors">Chenhao Qiu, <strong>Yechao Zhang</strong><sup>&dagger;</sup>, Xin Luo, Shien Song, Xusheng Liu</p>
-                                <p class="pub-venue">International Conference on Machine Learning (ICML 2026)</p>
-                                <div class="pub-desc">
-                                    <p>VideoSEAL asks why long-video agents get more accurate without getting more grounded: a <strong>reward-hacking failure</strong> in multi-turn agentic RL. Under outcome-only GRPO, training-set accuracy improves while evidence-seeking behavior does not, because credit can flow to answer shortcuts rather than exploration actions. We trace this to two pressures: (1) <strong>reward pressure</strong> during training, where outcome-only rewards encourage the agent to speculate from insufficient evidence rather than reinforce evidence-seeking actions; and (2) <strong>prompt pressure</strong> at inference, where longer search traces saturate context and push planners toward speculative commitment instead of verification. The fix decouples an exploring planner from a frozen inspector with answer authority and abstention, enabling search-budget scaling and reducing semantic hallucination from 62.1% to 11.3% on LVBench.</p>
-                                </div>
                                 <div class="pub-links">
-                                    <a href="https://arxiv.org/pdf/2605.12571" target="_blank" class="btn-sm"><i class="far fa-file-pdf"></i> PDF</a>
-                                    <a href="https://github.com/Echochef/VideoSEAL" target="_blank" class="btn-sm"><i class="fab fa-github"></i> Code</a>
+                                    <a href="https://arxiv.org/pdf/2605.12571" target="_blank" class="btn-sm">PDF</a>
+                                    <span aria-hidden="true">/</span>
+                                    <a href="https://arxiv.org/abs/2605.12571" target="_blank" class="btn-sm">arXiv</a>
+                                    <span aria-hidden="true">/</span>
+                                    <a href="https://github.com/Echochef/VideoSEAL" target="_blank" class="btn-sm">Code</a>
+                                </div>
+                                <div class="pub-desc">
+                                    <p>TL;DR: Separating video search from answer generation cut the semantic hallucination rate on LVBench from 62.1% to 11.3%.</p>
                                 </div>
                             </div>
                         </div>
@@ -200,13 +209,15 @@
                         <div class="publication-item">
                             <div class="pub-content">
                                 <h3 class="pub-title"><a href="https://arxiv.org/abs/2603.23064" target="_blank">Mind Your HEARTBEAT! Claw Background Execution Inherently Enables Silent Memory Pollution</a></h3>
-                                <p class="pub-authors"><strong>Yechao Zhang</strong>, Shiqian Zhao, Jie Zhang, Gelei Deng, Jiawen Zhang, Xiaogeng Liu, Chaowei Xiao, Tianwei Zhang</p>
                                 <p class="pub-venue">arXiv 2026</p>
-                                <div class="pub-desc">
-                                    <p>This work shows that persistent personal agents like OpenClaw can suffer <i>unintended memory pollution</i> even without prompt injection: both <i>user-attended foreground tasks</i> and <i>unattended background tasks</i> may absorb ordinary external content into persistent memory. Because user-facing conversations and noisy tool-call results share the same session context, such content can lose provenance, be saved into long-term memory <strong><i>even without clear user awareness</i></strong>, and later steer user-facing behavior.</p>
-                                </div>
+                                <p class="pub-authors"><strong>Yechao Zhang</strong>, Shiqian Zhao, Jie Zhang, Gelei Deng, Jiawen Zhang, Xiaogeng Liu, Chaowei Xiao, Tianwei Zhang</p>
                                 <div class="pub-links">
-                                    <a href="https://arxiv.org/pdf/2603.23064" target="_blank" class="btn-sm"><i class="far fa-file-pdf"></i> PDF</a>
+                                    <a href="https://arxiv.org/pdf/2603.23064" target="_blank" class="btn-sm">PDF</a>
+                                    <span aria-hidden="true">/</span>
+                                    <a href="https://arxiv.org/abs/2603.23064" target="_blank" class="btn-sm">arXiv</a>
+                                </div>
+                                <div class="pub-desc">
+                                    <p>TL;DR: OpenClaw can save external content to long-term memory during routine background tasks, even without prompt injection.</p>
                                 </div>
                             </div>
                         </div>
@@ -214,19 +225,16 @@
                         <!-- Oakland 2025 -->
                         <div class="publication-item">
                             <div class="pub-content">
-                                <h3 class="pub-title"><a href="https://arxiv.org/pdf/2504.11990" target="_blank">Secure
-                                        Transfer Learning: Training Clean Model Against Backdoor in
-                                        Pre-trained Encoder and Downstream Dataset</a></h3>
-                                <p class="pub-authors"><strong>Yechao Zhang</strong>, Yuxuan Zhou, Tianyu Li, Minghui
-                                    Li,
-                                    Shengshan Hu, Wei Luo, Leo Yu Zhang</p>
-                                <p class="pub-venue">IEEE Symposium on Security and Privacy (Oakland'25)</p>
-                                <div class="pub-desc">
-                                    <p>This work studies how to train clean models when both pre-trained models and fine-tuning datasets may contain unknown backdoor poisoning.</p>
-                                </div>
+                                <h3 class="pub-title"><a href="https://arxiv.org/pdf/2504.11990" target="_blank">Secure Transfer Learning: Training Clean Model Against Backdoor in Pre-trained Encoder and Downstream Dataset</a></h3>
+                                <p class="pub-venue" title="IEEE Symposium on Security and Privacy">IEEE S&amp;P 2025</p>
+                                <p class="pub-authors"><strong>Yechao Zhang</strong>, Yuxuan Zhou, Tianyu Li, Minghui Li, Shengshan Hu, Wei Luo, Leo Yu Zhang</p>
                                 <div class="pub-links">
-                                    <a href="https://arxiv.org/pdf/2504.11990" target="_blank" class="btn-sm"><i
-                                            class="far fa-file-pdf"></i> PDF</a>
+                                    <a href="https://arxiv.org/pdf/2504.11990" target="_blank" class="btn-sm">PDF</a>
+                                    <span aria-hidden="true">/</span>
+                                    <a href="https://arxiv.org/abs/2504.11990" target="_blank" class="btn-sm">arXiv</a>
+                                </div>
+                                <div class="pub-desc">
+                                    <p>TL;DR: T-Core uses trusted neurons and examples to defend against backdoors in both the encoder and training data.</p>
                                 </div>
                             </div>
                         </div>
@@ -234,19 +242,16 @@
                         <!-- EMNLP 2025 -->
                         <div class="publication-item">
                             <div class="pub-content">
-                                <h3 class="pub-title"><a href="https://arxiv.org/pdf/2509.07617"
-                                        target="_blank">Transferable Direct Prompt Injection via Activation-Guided MCMC
-                                        Sampling</a></h3>
-                                <p class="pub-authors">Minghui Li, Hao Zhang, <strong>Yechao Zhang</strong><sup>&dagger;</sup>, Wei Wan,
-                                    Shengshan Hu, Pei Xiaobing, Jing Wang</p>
-                                <p class="pub-venue">Empirical Methods in Natural Language Processing (EMNLP'25 Main)
-                                </p>
-                                <div class="pub-desc">
-                                    <p>This work proposes an activation-guided framework to generate transferable prompt injection attacks against LLMs using gradient-free optimization.</p>
-                                </div>
+                                <h3 class="pub-title"><a href="https://arxiv.org/pdf/2509.07617" target="_blank">Transferable Direct Prompt Injection via Activation-Guided MCMC Sampling</a></h3>
+                                <p class="pub-venue" title="Empirical Methods in Natural Language Processing">EMNLP 2025 Main</p>
+                                <p class="pub-authors">Minghui Li, Hao Zhang, <strong>Yechao Zhang</strong><sup>&dagger;</sup>, Wei Wan, Shengshan Hu, Pei Xiaobing, Jing Wang</p>
                                 <div class="pub-links">
-                                    <a href="https://arxiv.org/pdf/2509.07617" target="_blank" class="btn-sm"><i
-                                            class="far fa-file-pdf"></i> PDF</a>
+                                    <a href="https://arxiv.org/pdf/2509.07617" target="_blank" class="btn-sm">PDF</a>
+                                    <span aria-hidden="true">/</span>
+                                    <a href="https://arxiv.org/abs/2509.07617" target="_blank" class="btn-sm">arXiv</a>
+                                </div>
+                                <div class="pub-desc">
+                                    <p>TL;DR: Activations from one language model help identify prompt injections that transfer to other models.</p>
                                 </div>
                             </div>
                         </div>
@@ -254,41 +259,34 @@
                         <!-- Oakland 2024 -->
                         <div class="publication-item">
                             <div class="pub-content">
-                                <h3 class="pub-title"><a href="https://arxiv.org/pdf/2307.07873.pdf" target="_blank">Why
-                                        Does Little Robustness Help? A Further Step Towards Understanding
-                                        Adversarial Transferability</a></h3>
-                                <p class="pub-authors"><strong>Yechao Zhang</strong>, Shengshan Hu, Leo Yu Zhang, Junyu
-                                    Shi,
-                                    Minghui Li, Xiaogeng Liu, Wei Wan, Hai Jin</p>
-                                <p class="pub-venue">IEEE Symposium on Security and Privacy (Oakland'24)</p>
-                                <div class="pub-desc">
-                                    <p>This work investigates why mildly robust models generate more transferable adversarial examples than both naturally trained and highly robust models.</p>
-                                </div>
+                                <h3 class="pub-title"><a href="https://arxiv.org/pdf/2307.07873.pdf" target="_blank">Why Does Little Robustness Help? A Further Step Towards Understanding Adversarial Transferability</a></h3>
+                                <p class="pub-venue" title="IEEE Symposium on Security and Privacy">IEEE S&amp;P 2024</p>
+                                <p class="pub-authors"><strong>Yechao Zhang</strong>, Shengshan Hu, Leo Yu Zhang, Junyu Shi, Minghui Li, Xiaogeng Liu, Wei Wan, Hai Jin</p>
                                 <div class="pub-links">
-                                    <a href="https://arxiv.org/pdf/2307.07873.pdf" target="_blank" class="btn-sm"><i
-                                            class="far fa-file-pdf"></i> PDF</a>
-                                    <a href="https://github.com/CGCL-codes/TransferAttackSurrogates" target="_blank"
-                                        class="btn-sm"><i class="fab fa-github"></i> Code</a>
+                                    <a href="https://arxiv.org/pdf/2307.07873.pdf" target="_blank" class="btn-sm">PDF</a>
+                                    <span aria-hidden="true">/</span>
+                                    <a href="https://arxiv.org/abs/2307.07873" target="_blank" class="btn-sm">arXiv</a>
+                                    <span aria-hidden="true">/</span>
+                                    <a href="https://github.com/CGCL-codes/TransferAttackSurrogates" target="_blank" class="btn-sm">Code</a>
+                                </div>
+                                <div class="pub-desc">
+                                    <p>TL;DR: Mild robustness improves adversarial transfer by balancing model smoothness and gradient similarity.</p>
                                 </div>
                             </div>
                         </div>
 
                         <div class="publication-item">
                             <div class="pub-content">
-                                <h3 class="pub-title"><a href="https://arxiv.org/pdf/2312.02673.pdf"
-                                        target="_blank">Robust Backdoor Detection for Deep Learning via Topological
-                                        Evolution
-                                        Dynamics</a></h3>
-                                <p class="pub-authors">Xiaoxing Mo*, <strong>Yechao Zhang*</strong>, Leo Yu Zhang, Wei
-                                    Luo,
-                                    Nan Sun, Shengshan Hu, Shang Gao, Yang Xiang</p>
-                                <p class="pub-venue">IEEE Symposium on Security and Privacy (Oakland'24)</p>
-                                <div class="pub-desc">
-                                    <p>This work proposes a backdoor detection method based on topological evolution dynamics that is effective against both traditional and advanced backdoor attacks.</p>
-                                </div>
+                                <h3 class="pub-title"><a href="https://arxiv.org/pdf/2312.02673.pdf" target="_blank">Robust Backdoor Detection for Deep Learning via Topological Evolution Dynamics</a></h3>
+                                <p class="pub-venue" title="IEEE Symposium on Security and Privacy">IEEE S&amp;P 2024</p>
+                                <p class="pub-authors">Xiaoxing Mo<sup>*</sup>, <strong>Yechao Zhang</strong><sup>*</sup>, Leo Yu Zhang, Wei Luo, Nan Sun, Shengshan Hu, Shang Gao, Yang Xiang</p>
                                 <div class="pub-links">
-                                    <a href="https://arxiv.org/pdf/2312.02673.pdf" target="_blank" class="btn-sm"><i
-                                            class="far fa-file-pdf"></i> PDF</a>
+                                    <a href="https://arxiv.org/pdf/2312.02673.pdf" target="_blank" class="btn-sm">PDF</a>
+                                    <span aria-hidden="true">/</span>
+                                    <a href="https://arxiv.org/abs/2312.02673" target="_blank" class="btn-sm">arXiv</a>
+                                </div>
+                                <div class="pub-desc">
+                                    <p>TL;DR: TED flags backdoor inputs by tracking how their nearest neighbors change across network layers.</p>
                                 </div>
                             </div>
                         </div>
@@ -296,22 +294,16 @@
                         <!-- AAAI 2025 -->
                         <div class="publication-item">
                             <div class="pub-content">
-                                <h3 class="pub-title"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/33117"
-                                        target="_blank">Improving Generalization of Universal Adversarial Perturbation
-                                        via
-                                        Dynamic Maximin Optimization</a></h3>
-                                <p class="pub-authors"><strong>Yechao Zhang</strong>, Yingzhe Xu, Junyu Shi, Leo Yu
-                                    Zhang,
-                                    Shengshan Hu, Minghui Li, Yanjun Zhang</p>
+                                <h3 class="pub-title"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/33117" target="_blank">Improving Generalization of Universal Adversarial Perturbation via Dynamic Maximin Optimization</a></h3>
                                 <p class="pub-venue">AAAI 2025</p>
-                                <div class="pub-desc">
-                                    <p>This work proposes a dynamic maximin optimization framework to improve the generalization of universal adversarial perturbations across models and samples.</p>
-                                </div>
+                                <p class="pub-authors"><strong>Yechao Zhang</strong>, Yingzhe Xu, Junyu Shi, Leo Yu Zhang, Shengshan Hu, Minghui Li, Yanjun Zhang</p>
                                 <div class="pub-links">
-                                    <a href="https://ojs.aaai.org/index.php/AAAI/article/view/33117" target="_blank"
-                                        class="btn-sm"><i class="far fa-file-pdf"></i> PDF</a>
-                                    <a href="https://github.com/yechao-zhang/DM-UAP" target="_blank"
-                                        class="btn-sm"><i class="fab fa-github"></i> Code</a>
+                                    <a href="https://ojs.aaai.org/index.php/AAAI/article/view/33117" target="_blank" class="btn-sm">PDF</a>
+                                    <span aria-hidden="true">/</span>
+                                    <a href="https://github.com/yechao-zhang/DM-UAP" target="_blank" class="btn-sm">Code</a>
+                                </div>
+                                <div class="pub-desc">
+                                    <p>TL;DR: Dynamic maximin optimization helps a single adversarial perturbation transfer across images and models.</p>
                                 </div>
                             </div>
                         </div>

@@ -299,13 +299,24 @@ a:hover {
 }
 
 .pub-authors {
-    margin-bottom: 3px;
-    color: var(--ink);
-    font-size: 0.93rem;
-    font-style: italic;
+    margin-bottom: 6px;
+}
+
+.pub-authors strong {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.pub-authors sup,
+.section-note sup {
+    font-size: 0.9em;
+    line-height: 0;
 }
 
 .section-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
     margin: -7px 0 18px;
     color: var(--muted);
     font-size: 0.88rem;
@@ -316,6 +327,18 @@ a:hover {
     color: #b34f2b;
     font-size: 0.86rem;
     font-weight: 700;
+}
+
+.pub-content .pub-venue {
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 0.91rem;
+    font-weight: 400;
+}
+
+.pub-content .pub-desc {
+    margin: 6px 0 0;
+    font-size: inherit;
 }
 
 .pub-desc {
@@ -351,6 +374,16 @@ a:hover {
     color: var(--link);
     font-size: 0.86rem;
     text-decoration: underline;
+}
+
+.pub-content .pub-links {
+    gap: 4px 7px;
+    color: var(--muted);
+    font-size: 0.91rem;
+}
+
+.pub-content .btn-sm {
+    font-size: inherit;
 }
 
 .btn-sm:hover {
