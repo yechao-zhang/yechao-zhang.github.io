@@ -13,23 +13,22 @@ const css = readFileSync(stylePath, 'utf8');
 const videoSealTitle =
     'VideoSEAL: Mitigating Evidence Misalignment in Agentic Long Video Understanding by Decoupling Answer Authority';
 const memGhostTitle =
-    'When Claws Remember but Do Not Tell: Stealthy Memory Injection in Persistent Personal Agents';
+    'MemGhost: Stealthy Memory Injection in Persistent Personal Agents';
 const publicationItems = [
     ...html.matchAll(/<div class="publication-item">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/g),
 ].map((match) => match[0]);
 const memGhostPublication = publicationItems.find((item) =>
-    item.includes('When Claws Remember but Do Not Tell')
+    item.includes('2607.05189')
 );
-const memGhostNews = html.match(
-    /<div class="news-item">[\s\S]*?2607\.05189[\s\S]*?<\/div>/
-)?.[0];
-const memGhostPressNews = html.match(
-    /<div class="news-item">[\s\S]*?thehackernews\.com\/2026\/07\/new-memghost-attack-plants-persistent\.html[\s\S]*?<\/div>/
-)?.[0];
+const newsItems = html.match(/<div class="news-item">[\s\S]*?<\/div>/g) ?? [];
+const memGhostNews = newsItems.find((item) =>
+    item.includes('Jul 2026') && item.includes('2607.05189')
+);
+const memGhostPressNews = newsItems.find((item) =>
+    item.includes('thehackernews.com/2026/07/new-memghost-attack-plants-persistent.html')
+);
 const videoSealPublication = publicationItems.find((item) => item.includes('VideoSEAL:'));
-const videoSealNews = html.match(
-    /<div class="news-item">[\s\S]*?<strong>VideoSEAL<\/strong>[\s\S]*?<\/div>/
-)?.[0];
+const videoSealNews = newsItems.find((item) => item.includes('<strong>VideoSEAL</strong>'));
 const openClawPublication = publicationItems.find((item) =>
     item.includes('Mind Your HEARTBEAT')
 );
@@ -84,6 +83,19 @@ assert.ok(
 );
 
 assert.ok(memGhostPublication, 'MemGhost paper should be listed as a selected publication.');
+for (const [month, paper, arxivId, venue] of [
+    ['Dec 2026', 'MemGhost', '2607.05189', 'ICLR 2027'],
+    ['Sep 2026', 'PW-OPSD', '2605.21606', 'NeurIPS 2026'],
+]) {
+    assert.ok(
+        newsItems.some((item) =>
+            item.includes(month) && item.includes(paper) &&
+            item.includes(`href="https://arxiv.org/abs/${arxivId}"`) &&
+            item.includes('was accepted') && item.includes(venue)
+        ),
+        `News should announce the ${venue} acceptance of ${paper} in ${month}.`
+    );
+}
 assert.ok(memGhostNews, 'MemGhost paper should be listed in News.');
 assert.ok(memGhostPressNews, 'MemGhost Hacker News coverage should be listed in News.');
 assert.ok(videoSealPublication, 'VideoSEAL should be listed as a selected publication.');
@@ -215,8 +227,8 @@ assert.ok(
     'MemGhost publication should link to the arXiv abstract.'
 );
 assert.ok(
-    memGhostHtml.includes('https://arxiv.org/pdf/2607.05189'),
-    'MemGhost publication should link to the PDF.'
+    memGhostHtml.includes('https://arxiv.org/pdf/2607.05189') && memGhostHtml.includes('Preprint PDF'),
+    'MemGhost should label the arXiv PDF as a preprint.'
 );
 assert.ok(
     memGhostHtml.includes(
@@ -229,12 +241,14 @@ assert.ok(
     'MemGhost publication should label the coverage as press.'
 );
 assert.ok(
-    memGhostHtml.includes('<strong>Yechao Zhang</strong>'),
-    'MemGhost publication should highlight Yechao Zhang in the author list.'
+    memGhostHtml.includes(
+        '<p class="pub-authors"><strong>Yechao Zhang</strong>, Shiqian Zhao, Jiawen Zhang, Jie Zhang, Gelei Deng, Xiaogeng Liu, Tianwei Zhang</p>'
+    ),
+    'MemGhost should list the seven authors of the accepted ICLR paper in order.'
 );
 assert.ok(
-    memGhostHtml.includes('arXiv 2026'),
-    'MemGhost publication should show the arXiv 2026 venue.'
+    memGhostHtml.includes('International Conference on Learning Representations (ICLR 2027)'),
+    'MemGhost publication should show the ICLR 2027 venue.'
 );
 assert.ok(
     memGhostHtml.includes('<strong>stealth memory injection</strong>'),
